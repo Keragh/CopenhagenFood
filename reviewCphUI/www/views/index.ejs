@@ -1,0 +1,47 @@
+<section class="hero">
+  <h2>Welcome to my personal food blog</h2>
+  <p>Sharing my favorite recipes and restaurant reviews in Copenhagen.</p>
+</section>
+
+<section class="featured recipes">
+  <h3>Latest Recipes</h3>
+  <% if (!recipes || recipes.length === 0) { %>
+    <p>No recipes available at the moment.</p>
+  <% } else { %>
+    <div class="card-grid">
+      <% recipes.slice(0,3).forEach(r => { %>
+        <div class="card">
+            <% if (!r.title) { %>
+                <h4><%= r.type %></h4>
+                <% } else { %>
+                    <h4><%= r.title %></h4>
+                    <% } %>
+          <p><%= r.text.slice(0, 100) %>...</p>
+          <a href="/recipe/<%= r.id %>" class="btn-small">Read More</a>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<section class="featured reviews">
+  <h3>Latest Reviews</h3>
+  <% if (!reviews || reviews.length === 0) { %>
+    <p>No reviews available at the moment.</p>
+  <% } else { %>
+    <div class="card-grid">
+      <% reviews.slice(0,3).forEach(r => { %>
+        <div class="card">
+            <% if (!r.title) { %>
+                <h4><%= r.placeName %></h4>
+                <% } else { %>
+                    <h4><%= r.title %></h4>
+                    <% } %>
+          <p><%= r.text.slice(0, 100) %>...</p>
+          <a href="/review/<%= r.id %>" class="btn-small">Read More</a>
+          <p>Rating: <%= r.rating %> ⭐</p>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

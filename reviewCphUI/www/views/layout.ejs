@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %> | Copenhagen Food Reviews</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1><a href="/">Copenhagen Food Reviews</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/review">All Reviews</a>
+      <a href="/recipe">All Recipes</a>
+    </nav>
+  </header>
+
+  <img src="/images/pita.jpg" alt="Food left" class="decor-left">
+  <img src="/images/beef.jpg" alt="Food right" class="decor-right">
+
+  <main class="content">
+    <%- body %>
+  </main>
+
+  <% if (showFooter) { %>
+    <footer class="footer">
+      <p>Made with ❤️ in Copenhagen</p>
+      <a href="/admin" class="admin-button">Admin</a>
+    </footer>
+  <% } %>
+</body>
+</html>

@@ -1,0 +1,669 @@
+/* === Global Styles === */
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  background: #f5f9ff;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 1rem;
+}
+
+/* === Navbar === */
+.navbar {
+  background: linear-gradient(90deg, #0077b6, #00b4d8);
+  color: white;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  position: relative;
+}
+
+.navbar a {
+  color: #e3f2fd;
+  margin-left: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+/* === Hero Section === */
+.hero {
+  text-align: center;
+  margin: 5vh 5% 3vh;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero h2 {
+  color: #023e8a;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: #555;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.6;
+}
+
+/* === Section Titles === */
+.featured h2,
+.featured h3 {
+  text-align: center;
+  color: #0077b6;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 2rem 5% 1rem;
+}
+
+/* === Card Grid === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+
+/* === Card Styling === */
+.card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.25rem 0.875rem rgba(0, 0, 0, 0.12);
+}
+
+.card h4 {
+  color: #0077b6;
+  margin-top: 0;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+.card p {
+  color: #555;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+/* === Buttons === */
+.btn-small {
+  background: #0077b6;
+  color: white;
+  padding: 0.5rem 2%;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-block;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  transition: background 0.2s;
+}
+
+.btn-small:hover {
+  background: #0096c7;
+}
+
+/* === Footer === */
+footer.footer {
+  background: #023e8a;
+  color: #e3f2fd;
+  text-align: center;
+  padding: 1rem 5%;
+  margin-top: auto;
+  border-top: 0.1875rem solid #0077b6;
+}
+
+/* === Recipe Photos === */
+.recipe-photos {
+  display: flex;
+  gap: 1%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.recipe-photos img {
+  max-width: 20%;
+  border-radius: 0.625rem;
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.1);
+}
+
+/* === Utility === */
+.page-with-footer main.content {
+  flex: 1;
+}
+
+/* === Featured Sections === */
+.featured {
+  padding: 2rem 5%;
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.featured.recipes {
+  background-color: transparent;
+}
+
+.featured.reviews {
+  background-color: #f0f8ff;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+
+/* === Review Cards Styling === */
+.featured.reviews .card {
+  border-top: 0.3rem solid #0077b6;
+  background-color: #ffffff;
+  padding: 1rem 1.5%;
+  transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+}
+
+.featured.reviews .card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.25rem 0.875rem rgba(0, 0, 0, 0.12);
+  border-top-color: #0096c7;
+}
+
+.featured.reviews .card p:last-child {
+  font-weight: 600;
+  color: #0077b6;
+  margin-top: 0.5rem;
+}
+
+/* === Individual Page Layouts === */
+.recipe-details,
+.review-details {
+  max-width: 800px;
+  margin: 3rem auto;
+  background: #ffffff;
+  padding: 2rem 3%;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  line-height: 1.7;
+}
+
+.recipe-details h2,
+.review-details h2 {
+  color: #0077b6;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.recipe-details p,
+.review-details p {
+  color: #444;
+  font-size: 1rem;
+  margin: 0.5rem 0 1rem;
+  text-align: justify;
+}
+
+.recipe-details strong,
+.review-details strong {
+  color: #0077b6;
+}
+
+/* === Photo Sections (Shared) === */
+.recipe-details .recipe-photos,
+.review-details .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.recipe-details .recipe-photos img,
+.review-details .photos img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 0.625rem;
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.recipe-details .recipe-photos img:hover,
+.review-details .photos img:hover {
+  transform: scale(1.05);
+}
+
+/* === Back Button Styling === */
+.review-details .btn,
+.recipe-details .btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #0077b6;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.review-details .btn:hover,
+.recipe-details .btn:hover {
+  background: #0096c7;
+}
+
+
+/* === Food Banner === */
+.food-banner {
+  width: 100%;
+  overflow: hidden;
+  max-height: 260px;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+  border-bottom: 0.25rem solid #0077b6;
+}
+
+.food-banner img {
+  width: 100%;
+  height: auto;          /* Let height scale automatically */
+  max-height: 260px;     /* Respect max height */
+  object-fit: cover;     /* Keep cropping nicely if needed */
+  display: block;
+  filter: brightness(0.9) contrast(1.05) saturate(1.1);
+  transition: transform 6s ease, filter 0.4s;
+}
+
+
+.food-banner img:hover {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+/* === Decorative Side Images === */
+.decor-left,
+.decor-right {
+  position: fixed;
+  top: 100px;
+  margin-top: 10%;
+  width: 15%;          
+  max-width: 500px;    
+  opacity: 0.7;        
+  border-radius: 1rem;
+  z-index: 0;          
+  pointer-events: none; 
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.decor-left {
+  left: 3%;
+}
+
+.decor-right {
+  right: 3%;
+}
+
+.decor-left:hover,
+.decor-right:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* === Responsive adjustments === */
+@media (max-width: 1200px) {
+  .decor-left,
+  .decor-right {
+    width: 12%;
+    max-width: 150px;
+    top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .decor-left,
+  .decor-right {
+    display: none;
+  }
+}
+
+/* === Admin Panel Styles === */
+
+/* Shared Admin Layout */
+.admin-header {
+  background: linear-gradient(90deg, #023e8a, #0077b6);
+  color: white;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+.admin-header nav a {
+  color: #e3f2fd;
+  margin-left: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.admin-header nav a:hover {
+  color: #fff;
+}
+
+/* Admin Page Containers */
+.admin-menu,
+.admin-section {
+  background: #ffffff;
+  padding: 2rem 5%;
+  margin: 2rem auto;
+  max-width: 1000px;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.admin-menu h2,
+.admin-section h2 {
+  color: #0077b6;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.admin-menu h3,
+.admin-section h3 {
+  color: #0040b6;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Admin Buttons */
+.admin-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.admin-links .btn {
+  background: #0077b6;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.admin-links .btn:hover {
+  background: #0096c7;
+}
+
+/* CRUD Tables */
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+}
+
+.crud-table th,
+.crud-table td {
+  border: 1px solid #dbe2ef;
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.crud-table th {
+  background: #e3f2fd;
+  color: #023e8a;
+}
+
+.crud-table tr:nth-child(even) {
+  background: #f7fbff;
+}
+
+.crud-table input[type="text"],
+.crud-table textarea {
+  width: 100%;
+  border: 1px solid #cfd8dc;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.crud-table button {
+  background: #0077b6;
+  border: none;
+  color: white;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.crud-table button:hover {
+  background: #0096c7;
+}
+
+/* CRUD Forms */
+.crud-form {
+  background: #f0f8ff;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+
+.crud-form h3 {
+  color: #023e8a;
+  margin-top: 0;
+}
+
+.crud-form input[type="text"],
+.crud-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cfd8dc;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.crud-form button {
+  background: #0077b6;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.crud-form button:hover {
+  background: #0096c7;
+}
+
+/* Footer for Admin Pages */
+.admin-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #023e8a;
+  color: #e3f2fd;
+  text-align: center;
+  padding: 1rem;
+  border-top: 0.25rem solid #0077b6;
+}
+
+/* Small responsive adjustments */
+@media (max-width: 768px) {
+  .crud-table th,
+  .crud-table td {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+
+  .crud-form,
+  .admin-section {
+    padding: 1rem 1.5rem;
+  }
+
+  .admin-links {
+    flex-direction: column;
+  }
+
+  .admin-links .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* === Admin Layout Fixes === */
+
+/* Contain admin pages fully and reset inherited flex behaviors */
+body.admin-page {
+  display: block;
+}
+
+/* Ensure admin main content doesn’t shrink or overlap */
+main {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* Prevent textarea/input from stretching weirdly */
+.crud-form input,
+.crud-form textarea,
+.crud-table input,
+.crud-table textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Space out sections properly */
+.admin-section {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3rem;
+}
+
+/* Make sure forms and tables don’t overlap */
+.crud-form {
+  margin-bottom: 2rem;
+}
+
+/* Tidy up table cells */
+.crud-table th,
+.crud-table td {
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+/* Prevent textarea from being too tall */
+.crud-table textarea {
+  min-height: 3rem;
+  max-height: 8rem;
+}
+
+/* Center titles nicely */
+.admin-section h2,
+.admin-menu h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+/* Make sure buttons line up */
+.crud-table button {
+  margin: 0.1rem;
+}
+.admin-button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.admin-button:hover {
+  background-color: #0056b3;
+}
+/* ===== Admin Login Page ===== */
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 100px);
+  background: #f4f4f4;
+}
+
+.login-container {
+  background: white;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.login-container h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  color: #333;
+}
+
+.login-form .form-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.login-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #555;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  background: #3498db;
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #2980b9;
+}
+.login-error {
+  background-color: #e74c3c;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+

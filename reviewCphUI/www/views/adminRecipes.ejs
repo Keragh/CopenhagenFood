@@ -1,0 +1,46 @@
+<%- include('adminTools/header', { title: title }) %>
+
+<section class="admin-section">
+  <h2>Manage Recipes</h2>
+
+  <form action="/admin/createrecipe" method="POST" class="crud-form">
+    <h3>Add New Recipe</h3>
+    <input type="text" name="title" placeholder="Title" required>
+    <input type="text" name="type" placeholder="Type">
+    <textarea name="text" placeholder="Description / Instructions" required></textarea>
+    <input type="text" name="photos" placeholder='Photos JSON (e.g. ["url1","url2"])'>
+    <button type="submit">Create Recipe</button>
+  </form>
+
+  <hr>
+
+  <% recipes.forEach(recipe => { %>
+    <form action="/admin/updaterecipe/<%= recipe.id %>" method="POST" class="crud-form">
+      <h4>Recipe: <%= recipe.title %></h4>
+      <div>
+        <label>Title:</label>
+        <input type="text" name="title" value="<%= recipe.title %>">
+      </div>
+      <div>
+        <label>Type:</label>
+        <input type="text" name="type" value="<%= recipe.type %>">
+      </div>
+      <div>
+        <label>Description:</label>
+        <textarea name="text"><%= recipe.text %></textarea>
+      </div>
+      <div>
+        <label>Photos JSON:</label>
+        <input type="text" name="photos" value='<%= JSON.stringify(recipe.photos || []) %>'>
+      </div>
+      <button type="submit">Update</button>
+    </form>
+
+    <form action="/admin/deleterecipe/<%= recipe.id %>" method="POST" class="crud-form" style="margin-top:0.5rem;">
+      <button type="submit" style="background:#c0392b;">Delete</button>
+    </form>
+    <hr>
+  <% }) %>
+</section>
+
+<%- include('adminTools/footer', { showFooter: false }) %>

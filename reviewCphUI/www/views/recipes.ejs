@@ -1,0 +1,27 @@
+<%
+let recipeCards = '';
+if (!recipes || recipes.length === 0) {
+  recipeCards = '<p>No recipes available at the moment.</p>';
+} else {
+  recipeCards = recipes.map(r => `
+    <div class="card">
+      <h4>${r.title ? r.title : r.type}</h4>
+      <p>${r.text.slice(0, 150)}...</p>
+      <a href="/recipe/${r.id}" class="btn-small">Read More</a>
+    </div>
+  `).join('');
+}
+%>
+
+<%- include("layout", {
+  title: title,
+  showFooter: showFooter,
+  body: `
+    <section class="featured recipes">
+      <h2>My Recipes</h2>
+      <div class="card-grid">
+        ${recipeCards}
+      </div>
+    </section>
+  `
+}) %>

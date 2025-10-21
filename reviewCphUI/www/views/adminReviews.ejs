@@ -1,0 +1,56 @@
+<%- include('adminTools/header', { title: title }) %>
+
+<section class="admin-section">
+  <h2>Manage Reviews</h2>
+
+  <form action="/admin/createreview" method="POST" class="crud-form">
+    <h3>Add New Review</h3>
+    <input type="text" name="place" placeholder="Place" required>
+    <input type="text" name="title" placeholder="Title">
+    <input type="text" name="type" placeholder="Type">
+    <input type="number" name="rating" placeholder="Rating (0-5)" min="0" max="5">
+    <textarea name="text" placeholder="Comment" required></textarea>
+    <input type="text" name="photos" placeholder='Photos JSON (e.g. ["url1","url2"])'>
+    <button type="submit">Create Review</button>
+  </form>
+
+  <hr>
+
+  <% reviews.forEach(review => { %>
+    <form action="/admin/updatereview/<%= review.id %>" method="POST" class="crud-form">
+      <h4>Review: <%= review.place %></h4>
+      <div>
+        <label>Place:</label>
+        <input type="text" name="place" value="<%= review.place %>">
+      </div>
+      <div>
+        <label>Title:</label>
+        <input type="text" name="title" value="<%= review.title %>">
+      </div>
+      <div>
+        <label>Type:</label>
+        <input type="text" name="type" value="<%= review.type %>">
+      </div>
+      <div>
+        <label>Rating:</label>
+        <input type="number" name="rating" min="0" max="5" value="<%= review.rating %>">
+      </div>
+      <div>
+        <label>Comment:</label>
+        <textarea name="text"><%= review.text %></textarea>
+      </div>
+      <div>
+        <label>Photos JSON:</label>
+        <input type="text" name="photos" value='<%= JSON.stringify(review.photos || []) %>'>
+      </div>
+      <button type="submit">Update</button>
+    </form>
+
+    <form action="/admin/deletereview/<%= review.id %>" method="POST" class="crud-form" style="margin-top:0.5rem;">
+      <button type="submit" style="background:#c0392b;">Delete</button>
+    </form>
+    <hr>
+  <% }) %>
+</section>
+
+<%- include('adminTools/footer', { showFooter: false }) %>

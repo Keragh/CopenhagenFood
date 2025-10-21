@@ -1,0 +1,28 @@
+<%
+let reviewCards = '';
+if (!reviews || reviews.length === 0) {
+  reviewCards = '<p>No reviews available at the moment.</p>';
+} else {
+  reviewCards = reviews.map(r => `
+    <div class="card">
+      <h4>${r.place || r.placeName || r.title || r.type}</h4>
+      <p>${r.text.slice(0, 150)}...</p>
+      <a href="/review/${r.id}" class="btn-small">Read More</a>
+      <p>Rating: ${r.rating} ⭐</p>
+    </div>
+  `).join('');
+}
+%>
+
+<%- include("layout", {
+  title: title,
+  showFooter: showFooter,
+  body: `
+    <section class="featured reviews">
+      <h2>Restaurant Reviews</h2>
+      <div class="card-grid">
+        ${reviewCards}
+      </div>
+    </section>
+  `
+}) %>

@@ -1,0 +1,28 @@
+<%- include("layout", {
+  title: title,
+  showFooter: showFooter,
+  body: `
+  <section class="recipe-details">
+    <h2>${recipe.title}</h2>
+    <h3>${recipe.type}</h3>
+    <p>${recipe.text}</p>
+
+    <div class="recipe-photos">
+      ${
+        Array.isArray(recipe.photos) && recipe.photos.length > 0
+          ? recipe.photos.map(p => `
+              <img 
+                src="${p}" 
+                alt="Recipe photo" 
+                onerror="this.onerror=null;this.src='/images/fallback.jpg';">
+            `).join("")
+          : `<img src="/images/fallback.jpg" alt="Recipe photo">`
+      }
+    </div>
+      
+    <p><strong>Created at:</strong> ${new Date(recipe.createdAt).toLocaleDateString()}</p>
+    <p><strong>Likes:</strong> ${recipe.likes}</p>
+
+    <a href="/recipe" class="btn">← Back to all recipes</a>
+  </section>
+`}) %>

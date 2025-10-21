@@ -1,0 +1,26 @@
+<%- include("layout", {
+  title: title,
+  showFooter: showFooter,
+  body: `
+  <article class="review-details">
+    <h2>${review.place}</h2>
+    <p><strong>Type:</strong> ${review.type || "N/A"}</p>
+    <p><strong>Rating:</strong> ⭐ ${review.rating}/5</p>
+    <p><strong>Review:</strong> ${review.text}</p>
+
+    <div class="photos">
+      ${
+        Array.isArray(review.photos) && review.photos.length > 0
+          ? review.photos.map(photo => `
+              <img 
+                src="${photo}" 
+                alt="Photo of ${review.place}" 
+                onerror="this.onerror=null;this.src='/images/fallback.jpg';">
+            `).join("")
+          : `<img src="/images/fallback.jpg" alt="Photo of ${review.place}">`
+      }
+    </div>
+
+    <a href="/review" class="btn">← Back to all reviews</a>
+  </article>
+`}) %>
